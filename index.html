@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Troll Love UI 😜</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 100px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            position: absolute;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>💖 Ninu ante niku ishtama? 😜</h2>
+
+<button id="yesBtn" onmouseover="moveYes()">YES</button>
+<button onclick="noClicked()">NO</button>
+
+<div id="result"></div>
+
+<script>
+
+// ==========================
+// MOVE YES BUTTON (TROLL)
+// ==========================
+function moveYes() {
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * window.innerHeight;
+
+    let btn = document.getElementById("yesBtn");
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+// ==========================
+// FUNNY CONFIRMATION FLOW
+// ==========================
+let steps = [
+    "Really? 🤨",
+    "Are you sure? 😏",
+    "Think again! 😜",
+    "Last chance! 😆"
+];
+
+let stepIndex = 0;
+
+function noClicked() {
+    if (stepIndex < steps.length) {
+        alert(steps[stepIndex]);
+        stepIndex++;
+    } else {
+        document.getElementById("result").innerHTML =
+            "😂 You selected NO... but I know you like me! 💖";
+    }
+}
+
+// ==========================
+// OPTIONAL: FORCE YES CLICK RESULT
+// (If somehow clicked)
+// ==========================
+document.getElementById("yesBtn").onclick = function() {
+    document.getElementById("result").innerHTML =
+        "😍 Aha! Finally YES clicked!";
+};
+
+</script>
+
+</body>
+</html>
